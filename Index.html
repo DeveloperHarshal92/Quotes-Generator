@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quotes Generator</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      main {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgb(21, 21, 21);
+
+        button {
+          margin: 10px;
+          padding: 15px 30px;
+          font-size: 20px;
+          font-weight: 600;
+          background-color: crimson;
+          border: none;
+          cursor: pointer;
+          border-radius: 2px;
+          position: relative;
+          z-index: 5;
+        }
+
+        button:active {
+          scale: 0.9;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <button>Generate Quotes</button>
+    </main>
+    <script>
+      const main = document.querySelector("main");
+      const btn = document.querySelector("button");
+
+      const quotes = [
+        "Code is like humor. When you have to explain it, it’s bad.",
+        "First, solve the problem. Then, write the code.",
+        "Simplicity is the soul of efficiency.",
+        "Experience is the name everyone gives to their mistakes.",
+        "Programs must be written for people to read, and only incidentally for machines to execute.",
+        "The best error message is the one that never shows up.",
+        "Learning to write programs stretches your mind.",
+        "Fix the cause, not the symptom.",
+        "Good code is its own best documentation.",
+        "Small steps every day lead to big results.",
+      ];
+
+      btn.addEventListener("click", () => {
+        let h1 = document.createElement("h1");
+        let quote = Math.floor(Math.random() * quotes.length);
+        h1.innerHTML = quotes[quote];
+
+        let x = Math.random() * 80;
+        let y = Math.random() * 80;
+
+        let r = Math.floor(Math.random() * 256);
+        let g = Math.floor(Math.random() * 256);
+        let b = Math.floor(Math.random() * 256);
+
+        let rot = Math.floor(Math.random() * 360);
+        let scl = Math.random()*3;
+
+        h1.style.position = "absolute";
+        h1.style.top = y + "%";
+        h1.style.left = x + "%";
+        h1.style.color = `rgb(${r},${g},${b})`;
+        h1.style.rotate = rot + "deg";
+        h1.style.scale = scl;
+
+        main.appendChild(h1);
+        setTimeout(() => {
+            main.removeChild(h1)
+        }, 5000);
+      });
+    </script>
+  </body>
+</html>

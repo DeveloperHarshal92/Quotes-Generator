@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quote Generator</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .app {
+      width: 90%;
+      max-width: 450px;
+      padding: 30px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+
+    .app h1 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .quote-box {
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 25px;
+      padding: 20px;
+      border-radius: 15px;
+      background: rgba(0, 0, 0, 0.25);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .quote-box.fade {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #ff416c, #ff4b2b);
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 75, 43, 0.5);
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <h1>💬 Quote Generator</h1>
+
+    <div class="quote-box" id="quote">
+      Click the button to generate a quote
+    </div>
+
+    <button id="generateBtn">Generate Quote</button>
+
+    <footer>
+      Built with HTML, CSS & JavaScript
+    </footer>
+  </div>
+
+  <script>
+    const quotes = [
+      "Code is like humor. When you have to explain it, it’s bad.",
+      "First, solve the problem. Then, write the code.",
+      "Simplicity is the soul of efficiency.",
+      "Experience is the name everyone gives to their mistakes.",
+      "Programs must be written for people to read, and only incidentally for machines to execute.",
+      "The best error message is the one that never shows up.",
+      "Learning to write programs stretches your mind.",
+      "Fix the cause, not the symptom.",
+      "Good code is its own best documentation.",
+      "Small steps every day lead to big results."
+    ];
+
+    const quoteBox = document.getElementById("quote");
+    const btn = document.getElementById("generateBtn");
+
+    btn.addEventListener("click", () => {
+      quoteBox.classList.add("fade");
+
+      setTimeout(() => {
+        const randomIndex = Math.floor(Math.random() * quotes.length);
+        quoteBox.textContent = quotes[randomIndex];
+        quoteBox.classList.remove("fade");
+      }, 300);
+    });
+  </script>
+</body>
+</html>
